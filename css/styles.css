@@ -115,3 +115,10 @@ footer a:hover { color:white; text-underline-offset:4px }
   .company-intro h1 { font-size:min(9vw,64px) }
   .directory a { text-wrap:balance }
 }
+
+/* Preserve native anchor navigation and the visitor's motion preference. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior:smooth }
+}
+#capabilities details { overflow:hidden }
+details.is-closing summary::after { content:'+' }
