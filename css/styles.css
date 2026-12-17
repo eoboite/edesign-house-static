@@ -57,18 +57,19 @@ p { color:#51545d; font-size:clamp(1.125rem,1.46vw,1.375rem); line-height:1.55; 
 .screens { position:absolute; inset:0 }
 .phone img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
 .phone .tour { width:133%; height:auto; inset:-4.3% auto auto -16.5% }
-/* Keep the original pair underneath so the screens never fade to black. */
-.phone img:not(.tour)[aria-hidden] { opacity:0 }
+/* Only the incoming screen fades. The preceding image stays opaque below it. */
+.phone img[aria-hidden] { opacity:0 }
+.phone img.previous { opacity:1; z-index:1 }
+.phone img:not([aria-hidden]) { opacity:1; z-index:2 }
 .screen-controls:not([hidden]) { position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%); display:flex; align-items:center }
 .screen-controls button:not([hidden]) { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--ink); cursor:pointer }
 .screen-controls button:hover { background:#f2f5ff }
 .screen-controls button::before { content:""; display:block }
 .dot::before { width:8px; height:8px; border-radius:6px; background:#747783 }
 .dot[aria-current]::before { width:22px; background:var(--blue) }
-.playback::before { width:4px; height:13px; border-inline:4px solid }
-.playback.paused::before { width:0; height:0; border:7px solid transparent; border-right:0; border-left:11px solid currentColor }
 @media(prefers-reduced-motion:no-preference) {
-  .phone img:not(.tour) { transition:opacity .65s ease-in-out }
+  .phone img.arriving { animation:screen-fade 1.3s ease-in-out }
+  @keyframes screen-fade { from { opacity:0 } to { opacity:1 } }
   .dot::before { transition:width .25s ease }
 }
 @media(forced-colors:active) {
