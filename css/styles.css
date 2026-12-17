@@ -54,10 +54,30 @@ p { color:#51545d; font-size:clamp(1.125rem,1.46vw,1.375rem); line-height:1.55; 
 .showcase { position:relative; aspect-ratio:1; isolation:isolate }
 .showcase:before { content:''; position:absolute; inset:-10% -8%; background:radial-gradient(ellipse closest-side,#c9d6ff 0%,#e6ecff 55%,transparent 100%); z-index:-1 }
 .phone { position:absolute; width:40%; aspect-ratio:388/830; overflow:hidden; background:black; border:clamp(4px,.48vw,8px) solid #080809; border-radius:15% / 7%; box-shadow:0 0 0 1px #888,0 0 0 3px #383838,0 22px 32px -10px #14182d4d; transition:translate .35s }
-.phone img { position:absolute; width:133%; left:-16.5%; top:-4.3% }
+.screens { position:absolute; inset:0 }
+.phone img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.phone .tour { width:133%; height:auto; inset:-4.3% auto auto -16.5% }
+/* Keep the original pair underneath so the screens never fade to black. */
+.phone img:not(.tour)[aria-hidden] { opacity:0 }
+.screen-controls:not([hidden]) { position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%); display:flex; align-items:center }
+.screen-controls button:not([hidden]) { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--ink); cursor:pointer }
+.screen-controls button:hover { background:#f2f5ff }
+.screen-controls button::before { content:""; display:block }
+.dot::before { width:8px; height:8px; border-radius:6px; background:#747783 }
+.dot[aria-current]::before { width:22px; background:var(--blue) }
+.playback::before { width:4px; height:13px; border-inline:4px solid }
+.playback.paused::before { width:0; height:0; border:7px solid transparent; border-right:0; border-left:11px solid currentColor }
+@media(prefers-reduced-motion:no-preference) {
+  .phone img:not(.tour) { transition:opacity .65s ease-in-out }
+  .dot::before { transition:width .25s ease }
+}
+@media(forced-colors:active) {
+  .dot::before { background:ButtonText }
+  .dot[aria-current]::before { background:Highlight }
+}
 .map { left:8%; top:2%; transform:rotate(-9deg) }
 .post { right:8%; bottom:2%; transform:rotate(9deg) }
-.showcase:hover .post { translate:0 -8px }
+.screens:hover .post { translate:0 -8px }
 .split { border-top:var(--rule); display:grid; grid-template-columns:36% 64%; align-items:start; padding:7vw 0 }
 .split .eyebrow { margin-top:12px }
 h2 { font-size:clamp(2.75rem,5vw,5rem); line-height:1.06; margin-bottom:26px }
@@ -124,7 +144,7 @@ footer a:hover { color:white; text-underline-offset:4px }
   .hero,.split { display:block; padding:52px 0 }
   h1 { font-size:clamp(2.625rem,12.8vw,5rem); margin:22px 0 }
   .lead { margin:0 0 24px }
-  .showcase { display:block; width:min(94%,460px); margin:48px auto 0 }
+  .showcase { display:block; width:min(94%,460px); margin:48px auto 20px }
   .split .eyebrow { margin:0 0 28px }
   .principles ol { grid-template-columns:1fr }
   .company-facts dl { grid-template-columns:minmax(0,2fr) minmax(0,3fr); padding:32px 0 }
@@ -134,7 +154,7 @@ footer a:hover { color:white; text-underline-offset:4px }
   .directory a { line-height:22px }
   .bottom { margin-top:22px; font-size:0.8125rem }
 }
-@media(prefers-reduced-motion:reduce){ .showcase:hover .post { translate:none } }
+@media(prefers-reduced-motion:reduce){ .screens:hover .post { translate:none } }
 
 /* Keep each part of the headline on one line alongside the phone screens. */
 .hero h1 { font-size:clamp(2.5rem,5.9vw,5.625rem) }
