@@ -71,20 +71,25 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="wrap">
-    <a class="brand" href="/"><img src="/imgs/logo.svg" alt="eDesign House"></a>
+    <a class="brand" href="/"><img src="/imgs/logo.svg" alt="eDesign House home"></a>
     <button hidden type="button" class="menu-toggle" aria-label="Menu" aria-controls="navigation" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
     <nav id="navigation" aria-label="Main">
-      <a href="/#national-security">National Security</a>
-      <a href="/#state-local">Public Sector</a>
+      <details class="mission">
+        <summary>Mission</summary>
+        <div class="mission-links">
+          <a href="/#national-security">National Security</a>
+          <a href="/#state-local">Public Sector</a>
+        </div>
+      </details>
       <a href="/#products">Products</a>
       <a href="/company/">Company</a>
       <a href="https://jobs.gusto.com/boards/edesign-house-c250e020-e0dd-401a-b1eb-e7bac6ada5b9">Careers</a>
     </nav>
     <a class="btn" href="#contact">Contact</a>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero wrap">
       <div>
         <p class="eyebrow">Washington, D.C. &nbsp; / &nbsp; Est. 2014</p>
@@ -97,7 +102,7 @@
         <div class="phone post"><img src="/imgs/tour-3.webp" alt="Choosing a cover photo for a new pop-up"></div>
       </a>
     </section>
-    <section class="wrap split" id="national-security">
+    <section class="wrap split" id="national-security" tabindex="-1">
       <p class="eyebrow" id="government">Federal programs</p>
       <div>
         <h2>National security</h2>
@@ -105,7 +110,7 @@
         <p>Our engineers build web applications, integrate data from multiple systems and implement access controls for sensitive information. We test changes before deployment and maintain the software as mission requirements evolve.</p>
       </div>
     </section>
-    <section class="wrap split" id="state-local">
+    <section class="wrap split" id="state-local" tabindex="-1">
       <p class="eyebrow">Public services</p>
       <div>
         <h2>Public Sector</h2>
@@ -113,7 +118,7 @@
         <p>We offer state and local agencies the engineering support to replace manual handoffs, connect existing systems and make public services easier to access. As a D.C. Certified Business Enterprise (CBE), we’re available to partner on District projects.</p>
       </div>
     </section>
-    <section class="wrap split" id="capabilities">
+    <section class="wrap split" id="capabilities" tabindex="-1">
       <p class="eyebrow">Capabilities</p>
       <div>
         <h2>Engineering services</h2>
@@ -136,7 +141,7 @@
         <a class="link" href="mailto:support@edesignhouse.com?subject=Teaming%20opportunity">Discuss a teaming opportunity</a>
       </div>
     </section>
-    <section class="wrap split" id="products">
+    <section class="wrap split" id="products" tabindex="-1">
       <p class="eyebrow">Our products</p>
       <div>
         <h2>Built in-house.</h2>
@@ -162,11 +167,11 @@
       </div>
     </section>
   </main>
-  <footer id="contact">
+  <footer id="contact" tabindex="-1">
     <div class="wrap">
       <div class="footer-grid">
         <div class="identity">
-          <a href="/"><img src="/imgs/logo.svg" width="76" height="37" alt="eDesign House"></a>
+          <a href="/"><img src="/imgs/logo.svg" width="76" height="37" alt="eDesign House home"></a>
           <p>A Washington, D.C. software studio focused on national security, state and local government, and consumer apps.</p>
           <a href="mailto:support@edesignhouse.com">support@edesignhouse.com</a>
         </div>
