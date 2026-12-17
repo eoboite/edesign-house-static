@@ -47,10 +47,18 @@ details[open] summary:after { content:'−' }
 .link:hover,footer a:hover { text-decoration:underline }
 .product { display:block; padding:30px 0 }
 .product p:not(.eyebrow) { margin:12px 0 }
-.story { padding:7vw 0 }
-.prose { max-width:700px; margin:60px auto }
-.prose h2 { font-size:clamp(35px,3.2vw,52px); margin:54px 0 20px }
-.prose p { margin-bottom:22px }
+.company-intro,.principles { padding:clamp(52px,7vw,110px) 0 }
+.company-intro p:not(.eyebrow) { max-width:57ch; margin-top:18px }
+.company-facts { background:#f2f5ff }
+.company-facts dl,.principles ol { display:grid; gap:32px 5vw }
+.company-facts dl { grid-template-columns:1fr 1.65fr 1fr 1fr; padding:40px 0 }
+.company-facts dt { color:#51545d; font-size:14px }
+.company-facts dd { margin:10px 0 0; letter-spacing:-.05em; font-size:clamp(22px,2.5vw,38px) }
+.principles ol { grid-template-columns:1fr 1fr; margin:40px 0 0; padding:0; list-style:none }
+.principles li { border-top:var(--rule); padding-top:24px }
+.principles li::before { content:counter(list-item,decimal-leading-zero); color:var(--blue); font-variant-numeric:tabular-nums }
+.principles h3 { margin:24px 0 12px }
+.principles p { font-size:clamp(17px,1.3vw,20px) }
 footer { padding:60px 0 24px; background:#111216; color:white; font-size:15px }
 footer a:hover { color:white; text-underline-offset:4px }
 .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:4vw }
@@ -81,15 +89,14 @@ footer a:hover { color:white; text-underline-offset:4px }
     .brand { font-size:17px }
     .brand img { width:35px }
     header .btn { padding:10px }
-    header .btn span { display:none }
   }
   .hero,.split { display:block; padding:52px 0 }
   h1 { font-size:clamp(42px,12.8vw,80px); margin:22px 0 }
   .lead { margin:0 0 24px }
   .showcase { display:block; width:min(94%,460px); margin:48px auto 0 }
   .split .eyebrow { margin:0 0 28px }
-  .story { padding:50px 0 0 }
-  .prose { margin:36px 0 }
+  .principles ol { grid-template-columns:1fr }
+  .company-facts dl { grid-template-columns:2fr 3fr; padding:32px 0 }
   footer { padding:36px 0 20px }
   .footer-grid { grid-template-columns:1fr 1fr; gap:32px 12px }
   .identity { grid-column:1 / -1 }
