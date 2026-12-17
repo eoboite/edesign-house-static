@@ -1,7 +1,7 @@
 // Keep links visible when scripting is unavailable.
 const toggle = document.querySelector('.menu-toggle');
 const links = document.getElementById('navigation');
-const mobile = window.matchMedia('(max-width: 760px)');
+const mobile = window.matchMedia('(max-width: 980px)');
 
 function setExpanded(expanded) {
   toggle.setAttribute('aria-expanded', String(expanded));

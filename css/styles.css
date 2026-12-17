@@ -10,7 +10,7 @@ header,nav,.brand,.btn,.bottom { display:flex; align-items:center }
 header { justify-content:space-between; padding:30px 0 }
 .brand { font-size:23px; font-weight:700; letter-spacing:-1.2px; gap:12px }
 .brand img { width:60px; filter:brightness(0) }
-nav { gap:clamp(24px,3vw,58px); margin-right:6vw; font-size:15px }
+nav { gap:clamp(18px,2.3vw,40px); margin-right:0; font-size:15px }
 .btn { display:inline-flex; border-radius:40px; background:var(--ink); color:white; gap:22px; padding:17px 24px; font-size:15px }
 .btn span { font-size:21px; line-height:1 }
 header .btn { gap:14px; padding:12px 20px }
@@ -72,7 +72,7 @@ footer a:hover { color:white; text-underline-offset:4px }
   nav { margin:0 }
   .split { grid-template-columns:32% 68% }
 }
-@media(max-width:760px){
+@media(max-width:980px){
   header { flex-wrap:wrap; padding:14px 0; border-bottom:var(--rule) }
   .brand { font-size:19px; gap:8px }
   .brand img { width:44px }
@@ -90,6 +90,8 @@ footer a:hover { color:white; text-underline-offset:4px }
     .brand img { width:35px }
     header .btn { padding:10px }
   }
+}
+@media(max-width:760px){
   .hero,.split { display:block; padding:52px 0 }
   h1 { font-size:clamp(42px,12.8vw,80px); margin:22px 0 }
   .lead { margin:0 0 24px }
@@ -104,3 +106,12 @@ footer a:hover { color:white; text-underline-offset:4px }
   .bottom { margin-top:22px; font-size:13px }
 }
 @media(prefers-reduced-motion:reduce){ .showcase:hover .post { translate:none } }
+
+/* Keep each part of the headline on one line alongside the phone screens. */
+.hero h1 { font-size:min(5.9vw,90px) }
+.company-intro h1 { font-size:min(6.8vw,104px) }
+@media(max-width:760px) {
+  .hero h1 { font-size:min(11.4vw,78px) }
+  .company-intro h1 { font-size:min(9vw,64px) }
+  .directory a { text-wrap:balance }
+}
