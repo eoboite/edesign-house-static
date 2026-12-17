@@ -51,11 +51,14 @@ details[open] summary:after { content:'−' }
 .prose { max-width:700px; margin:60px auto }
 .prose h2 { font-size:clamp(35px,3.2vw,52px); margin:54px 0 20px }
 .prose p { margin-bottom:22px }
-footer { padding:76px 0 38px; background:#111216; color:white }
-footer a:hover { color:white }
-.email { font-size:clamp(19px,3vw,44px); letter-spacing:-.04em }
-.bottom { gap:24px; border-top:1px solid #555; margin-top:85px; padding-top:28px; font-size:14px }
-.bottom span { margin-right:auto }
+footer { padding:60px 0 24px; background:#111216; color:white; font-size:15px }
+footer a:hover { color:white; text-underline-offset:4px }
+.footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:4vw }
+.identity img { display:block }
+.identity p { max-width:33ch; font-size:16px; line-height:1.5; color:#c3c6cf; margin:20px 0 14px }
+.directory h2 { color:#aeb2bd; margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:.1em; text-transform:uppercase }
+.directory a { display:block; width:fit-content; padding:11px 0 }
+.bottom { justify-content:space-between; color:#c3c6cf; border-top:1px solid #383941; margin-top:44px; padding-top:20px; font-size:14px }
 @media(max-width:900px){
   .wrap { width:90% }
   nav { margin:0 }
@@ -87,7 +90,10 @@ footer a:hover { color:white }
   .split .eyebrow { margin:0 0 28px }
   .story { padding:50px 0 0 }
   .prose { margin:36px 0 }
-  .bottom { flex-wrap:wrap }
-  .bottom span { width:100% }
+  footer { padding:36px 0 20px }
+  .footer-grid { grid-template-columns:1fr 1fr; gap:32px 12px }
+  .identity { grid-column:1 / -1 }
+  .directory a { line-height:22px }
+  .bottom { margin-top:22px; font-size:13px }
 }
 @media(prefers-reduced-motion:reduce){ .showcase:hover .post { translate:none } }
